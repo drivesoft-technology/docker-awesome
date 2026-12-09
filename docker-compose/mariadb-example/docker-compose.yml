@@ -1,7 +1,7 @@
 services:
 
   mariadb_01:
-    image: mariadb:11.8.3
+    image: mariadb:12.3.4
     container_name: devops-mariadb-01
     restart: always
     environment:
@@ -19,7 +19,7 @@ services:
       - devops_network
 
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin:5.2.2
+    image: phpmyadmin/phpmyadmin:5.2.3
     container_name: devops-phpmyadmin-01
     restart: always
     platform: linux/amd64

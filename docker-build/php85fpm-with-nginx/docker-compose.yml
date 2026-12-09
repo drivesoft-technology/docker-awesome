@@ -5,7 +5,7 @@ services:
 # ======================================================================
 
   php:
-    image: build/php85fpm:8.5.1
+    image: build/php85fpm:8.5.13
     build: .
     container_name: php85fpm-php
     working_dir: /usr/share/nginx/html

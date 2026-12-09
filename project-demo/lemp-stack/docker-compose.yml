@@ -19,7 +19,7 @@ services:
       - frontend_network
 
   mysql:
-    image: mariadb:10.3.9
+    image: mariadb:12.3.4
     container_name: docker-mysql
     working_dir: /usr/share/nginx/html
     restart: always
@@ -35,12 +35,12 @@ services:
       - ./database/mysql/data:/var/lib/mysql
     ports:
       - "3306:3306"
-    command: mysqld --innodb-buffer-pool-size=20M
+    command: mariadbd --innodb-buffer-pool-size=20M
     networks:
       - frontend_network
 
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin:4.8.3
+    image: phpmyadmin/phpmyadmin:5.2.3
     container_name: docker-phpmyadmin
     restart: always
     environment:
@@ -57,7 +57,7 @@ services:
       - frontend_network
 
   nginx:
-    image: nginx:1.15.4-alpine
+    image: nginx:1.31.10-alpine3.24
     container_name: docker-nginx
     working_dir: /usr/share/nginx/html
     restart: always

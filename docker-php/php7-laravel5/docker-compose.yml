@@ -19,7 +19,7 @@ services:
       - database_network
 
   nginx:
-    image: nginx:1.15.4-alpine
+    image: nginx:1.31.10-alpine3.24
     container_name: docker-nginx
     restart: always
     environment:
@@ -43,7 +43,7 @@ services:
       - database_network
 
   mariadb:
-    image: mariadb:10.3.10
+    image: mariadb:12.3.4
     container_name: docker-mariadb
     restart: always
     environment:
@@ -61,7 +61,7 @@ services:
       - database_network
 
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin:4.8.3
+    image: phpmyadmin/phpmyadmin:5.2.3
     container_name: docker-phpmyadmin
     restart: always
     environment:

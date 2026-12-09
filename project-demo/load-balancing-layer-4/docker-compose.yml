@@ -38,7 +38,7 @@ services:
       - frontend_network
 
   sv1:
-    image: nginx:1.15.4-alpine
+    image: nginx:1.31.10-alpine3.24
     container_name: docker-sv1
     working_dir: /usr/share/nginx/html
     restart: always
@@ -57,7 +57,7 @@ services:
       - frontend_network
 
   sv2:
-    image: nginx:1.15.4-alpine
+    image: nginx:1.31.10-alpine3.24
     container_name: docker-sv2
     working_dir: /usr/share/nginx/html
     restart: always

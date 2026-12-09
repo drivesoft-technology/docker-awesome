@@ -19,7 +19,7 @@ services:
       - frontend_network
 
   nginx:
-    image: nginx:1.15.4-alpine
+    image: nginx:1.31.10-alpine3.24
     container_name: docker-nginx
     working_dir: /usr/share/nginx/html
     restart: always

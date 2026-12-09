@@ -7,7 +7,7 @@ services:
 # ======================================================================
 
   maria:
-    image: mariadb:10.3.9
+    image: mariadb:12.3.4
     container_name: wordpress-maria
     restart: always
     environment:
@@ -23,7 +23,7 @@ services:
       - database_network
   
   mongo:
-    image: mongo:4.1.3
+    image: mongo:8.3.18
     container_name: wordpress-mongo
     restart: always
     environment:
@@ -42,7 +42,7 @@ services:
   pma:
     depends_on:
       - maria
-    image: phpmyadmin/phpmyadmin:4.8.3
+    image: phpmyadmin/phpmyadmin:5.2.3
     container_name: wordpress-pma
     restart: always
     environment:
@@ -92,7 +92,7 @@ services:
 # ======================================================================
 
   main:
-    image: nginx:1.15.6-alpine
+    image: nginx:1.31.10-alpine3.24
     container_name: wordpress-main
     working_dir: /usr/share/nginx/html
     restart: always

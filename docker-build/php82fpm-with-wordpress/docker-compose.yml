@@ -28,7 +28,7 @@ services:
 # ======================================================================
 
   db01:
-    image: mariadb:11.6.2
+    image: mariadb:12.3.4
     container_name: php82fpm-db01
     restart: always
     environment:
@@ -44,7 +44,7 @@ services:
       - "php82fpm_wordpress_network"
 
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin:5.2.1
+    image: phpmyadmin/phpmyadmin:5.2.3
     container_name: php82fpm-pma
     restart: always
     environment:
@@ -62,7 +62,7 @@ services:
 # ======================================================================
 
   nginx:
-    image: nginx:1.31.3-alpine
+    image: nginx:1.31.10-alpine3.24
     container_name: php82fpm-nginx
     working_dir: /usr/share/nginx/html
     restart: always
