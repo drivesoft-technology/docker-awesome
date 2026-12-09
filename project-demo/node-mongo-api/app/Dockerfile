@@ -9,8 +9,8 @@ WORKDIR /usr/src/app
 # where available (npm@5+)
 COPY package*.json ./
 
-RUN npm install nodemon express --only=production
-# RUN npm install --only=production
+# Dev image: nodemon and express are devDependencies
+RUN npm install
 
 # Bundle app source
 COPY . .

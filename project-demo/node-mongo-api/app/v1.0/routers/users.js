@@ -16,7 +16,7 @@ var User = require('./../../schema/user');
  * Router
  * ====================================================================== */
 
-// GET: http://localhost:7000/v1.0/users
+// GET: http://localhost:8000/v1.0/users
 router.get ('', function (req, res) {
     User.find().exec().then(function(responseUsers) {
         if (responseUsers) {

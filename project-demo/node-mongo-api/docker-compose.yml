@@ -28,6 +28,7 @@ services:
       - TERM=xterm
     volumes:
      - ./app:/usr/src/app
+     - /usr/src/app/node_modules # keep the image's node_modules under the ./app mount
     links:
       - "mongodb:mongo"
     ports:

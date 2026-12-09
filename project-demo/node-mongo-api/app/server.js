@@ -28,7 +28,7 @@ app.use(morgan('dev'));
  * Connection Database 
  * ====================================================================== */
 
-mongoose.connect(database.mongodb, { useMongoClient: true }); // Connect Database (MongoDB)
+mongoose.connect(database.mongodb); // Connect Database (MongoDB)
 mongoose.Promise = global.Promise;
 
 /* ======================================================================
@@ -66,7 +66,7 @@ app.use (function (req, res, next) {
                 // console.log ({ status: 403, message: 'Access Denied' });
                 return res.json ({ status: 403, message: 'Access Denied!' });
             } else {
-                if (decoded._doc) {
+                if (decoded._id) {
                     // console.log(decoded);
                     next(); // ได้ไปต่อ
                 } else {

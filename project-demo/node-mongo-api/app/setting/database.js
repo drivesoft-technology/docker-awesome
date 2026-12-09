@@ -11,7 +11,7 @@ var service = require ('./service');
 
 module.exports = {
     
-    /* MongoDB 3.4 */
-    'mongodb': 'mongodb://' + service.db_host + ': ' + service.db_port + '/' + service.db_name
+    /* MongoDB */
+    'mongodb': 'mongodb://' + service.db_host + ':' + service.db_port + '/' + service.db_name
     
 };

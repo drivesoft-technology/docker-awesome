@@ -2,20 +2,20 @@
 IP Address
 ------------------------------------------------------------------------------------------------------------------
 
-http://127.0.0.0:7000
+http://127.0.0.1:8000
 
 ------------------------------------------------------------------------------------------------------------------
 Create Table
 ------------------------------------------------------------------------------------------------------------------
 
-mongo
+docker exec -it docker-mongodb mongosh
 use db_node_api
 db.createUser({ user: "admin", pwd: "123456", roles: [{role: "dbOwner", db: "db_node_api" }]})
 db.auth("admin", "123456")
 
-db.createCollection("col_auth", { capped : true, autoIndexId : true, size : 6142800, max : 10000 })
-db.createCollection("col_user", { capped : true, autoIndexId : true, size : 6142800, max : 10000 })
-db.col_user.insert([{ username : "admin", password : "admin", email : "example@email.com", firstname : "admin", lastname : "developer", status : "A" }])
+db.createCollection("col_auth", { capped : true, size : 6142800, max : 10000 })
+db.createCollection("col_user", { capped : true, size : 6142800, max : 10000 })
+db.col_user.insertMany([{ username : "admin", password : "admin", email : "example@email.com", firstname : "admin", lastname : "developer", status : "A" }])
 
 show collections
 

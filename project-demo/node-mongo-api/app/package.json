@@ -17,11 +17,11 @@
   },
   "devDependencies": {
     "express": "^4.16.2",
-    "nodemon": "^1.15.0"
+    "nodemon": "^3.1.14"
   },
   "engineStrict": true,
   "engines": {
-    "node": ">= 8.9",
-    "npm": ">= 5.6"
+    "node": ">= 20",
+    "npm": ">= 10"
   }
 }

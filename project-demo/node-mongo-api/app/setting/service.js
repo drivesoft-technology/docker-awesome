@@ -10,7 +10,7 @@ module.exports = {
     'port'       : 8000,
 
     /* db service */
-    'db_host'    : '0.0.0.0',
+    'db_host'    : 'mongodb',
     'db_port'    : 27017,
     'db_user'    : 'root',
     'db_pass'    : '123456',
