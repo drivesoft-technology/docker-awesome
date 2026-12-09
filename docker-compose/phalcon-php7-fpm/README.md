@@ -20,8 +20,10 @@ bash docker-install/install-docker-engine-on-ubuntu22.sh
 ```
 
 
-Install Nginx v1.15.4-alpine + PHP v7.2.10 (FPM) + Phalcon v3.4.1
+Install Nginx v1.15.4-alpine + PHP v7.2.34 (FPM) + Phalcon v3.4.5
 ---------------------------------------------------
+
+The first `up` builds the PHP image (compiles Phalcon, takes a few minutes).
 
 ```
 sudo docker compose -f docker-compose/phalcon-php7-fpm/docker-compose.yml up -d
@@ -30,5 +32,5 @@ sudo docker compose -f docker-compose/phalcon-php7-fpm/docker-compose.yml up -d
 ```
 http://[IP ADDRESS] << Demo. Nginx v1.15.4-alpine
 
-http://[IP ADDRESS]/info.php << Demo. PHP v7.2.10 (Info) 
+http://[IP ADDRESS]/info.php << Demo. PHP v7.2.34 (Info) 
 ```

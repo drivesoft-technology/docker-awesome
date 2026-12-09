@@ -97,6 +97,7 @@ These demos use older images (PHP 7.2.10, Nginx 1.15).
 |---|---|---|
 | `nginx-example` | Nginx 1.15.12-alpine | `:80` |
 | `nginx-php7-fpm` | Nginx 1.15.4-alpine + PHP 7.2.10 (FPM) | `:80` |
+| `phalcon-php7-fpm` | Nginx 1.15.4-alpine + PHP 7.2.34 (FPM) + Phalcon 3.4.5, built on first `up` | `:80` |
 | `php7-example` | PHP 7.2.10 (FPM) | `:9000` |
 | `node-example` | Node 8.9.4-alpine + Express | `:8000` |
 | `mysql-example` | MySQL 5.7.23 + PhpMyAdmin 4.8.3 | `:3306`, `:8080` |
@@ -130,11 +131,6 @@ See each folder's README for details.
 | `install-phpNN-fpm-and-composer-on-ubuntuXX.sh` | PHP 7.4, 8.0 – 8.5 |
 
 Run with `bash docker-install/<script>.sh`. Pick the file that matches your Ubuntu version in [`docker-install/`](docker-install).
-
-
-## Legacy
-
-- `docker-compose/phalcon-php7-fpm` uses `codestep/php7fpm`, which is no longer on Docker Hub, so it does not start.
 
 
 ## Security
