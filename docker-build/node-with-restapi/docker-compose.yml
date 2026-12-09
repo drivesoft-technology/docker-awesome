@@ -3,7 +3,7 @@ version: "3"
 services:
 
   node:
-    build: ./build
+    image: node:22.13.1
     container_name: node-api
     working_dir: /usr/src/app
     restart: always

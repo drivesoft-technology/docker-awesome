@@ -6,7 +6,7 @@ services:
 
   php:
     container_name: php82fpm-wordpress
-    build: ./build
+    image: keptcode/php82fpm:8.2.36
     working_dir: /usr/share/nginx/html
     restart: always
     environment:

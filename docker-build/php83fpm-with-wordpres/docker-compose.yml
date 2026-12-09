@@ -6,7 +6,7 @@ services:
 
   php:
     container_name: php83fpm-wordpress
-    build: ./build
+    image: keptcode/php83fpm:8.3.37
     working_dir: /usr/share/nginx/html
     restart: always
     environment:

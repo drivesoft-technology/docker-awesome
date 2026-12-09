@@ -20,7 +20,7 @@ services:
 #   command: mongod --smallfiles
 
   node:
-    build: ./test
+    build: ./app
     container_name: docker-node
     restart: always
     environment:

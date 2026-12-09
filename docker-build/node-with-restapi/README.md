@@ -33,12 +33,6 @@ Build NODE RESTAPI
 
 
 ```
-cd /build/docker-awesome/docker-build/node-with-restapi/build
-docker build -t build/noderestapi:8.9.4 .
-```
-
-
-```
 cd /build/docker-awesome/docker-build/node-with-restapi/app
 npm install
 ```
