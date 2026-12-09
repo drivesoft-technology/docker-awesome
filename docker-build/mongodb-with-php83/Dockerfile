@@ -8,7 +8,7 @@ RUN set -xe && \
     curl -sS https://getcomposer.org/installer | php && chmod +x composer.phar && \
     mv composer.phar /usr/local/bin/composer && \
     # Download Mongo DB
-    git clone https://github.com/mongodb/mongo-php-driver.git && cd mongo-php-driver && \
+    git clone --depth 1 --branch 2.5.10 https://github.com/mongodb/mongo-php-driver.git && cd mongo-php-driver && \
     git submodule update --init && phpize && ./configure && make all && make install && \
     echo "[mongodb]" >> /usr/local/etc/php/conf.d/mongodb.ini && \
     echo "extension=mongodb.so" >> /usr/local/etc/php/conf.d/docker-php-ext-mongodb.ini && \

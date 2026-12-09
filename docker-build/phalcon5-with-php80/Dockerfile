@@ -4,6 +4,8 @@ LABEL maintainer="Eakkabin Jaikeawma <eakakbin.max@outlook.com>"
 ARG PHALCON_VERSION=5.11.1
 
 RUN set -xe && \
+    ## Debian 11 (bullseye) is end-of-life: packages moved to archive.debian.org ##
+    sed -i "s#deb.debian.org#archive.debian.org#g; /bullseye-updates/d" /etc/apt/sources.list && \
     apt-get update && apt-get install -y build-essential curl git gzip libzip-dev zip libonig-dev --no-install-recommends && \
     docker-php-ext-install -j$(nproc) iconv pdo mysqli pdo_mysql mbstring sockets zip && \
     docker-php-ext-configure zip && \
@@ -11,7 +13,7 @@ RUN set -xe && \
     curl -sS https://getcomposer.org/installer | php && chmod +x composer.phar && \
     mv composer.phar /usr/local/bin/composer && \
     # Download Mongo DB
-    git clone https://github.com/mongodb/mongo-php-driver.git && cd mongo-php-driver && \
+    git clone --depth 1 --branch 1.20.1 https://github.com/mongodb/mongo-php-driver.git && cd mongo-php-driver && \
     git submodule update --init && phpize && ./configure && make all && make install && \
     echo "[mongodb]" >> /usr/local/etc/php/conf.d/mongodb.ini && \
     echo "extension=mongodb.so" >> /usr/local/etc/php/conf.d/docker-php-ext-mongodb.ini && \
