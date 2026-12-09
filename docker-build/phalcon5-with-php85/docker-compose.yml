@@ -6,6 +6,7 @@ services:
 
   php:
     image: build/php85phalcon5:5.23.0
+    build: .
     container_name: php85fpm-phalcon5
     working_dir: /usr/share/nginx/html
     restart: always

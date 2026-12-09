@@ -6,6 +6,7 @@ services:
 
   php:
     image: keptcode/php83fpm:8.3.37
+    build: .
     container_name: php83fpm-php
     working_dir: /usr/share/nginx/html
     restart: always

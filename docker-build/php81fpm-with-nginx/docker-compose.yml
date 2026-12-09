@@ -6,6 +6,7 @@ services:
 
   php:
     image: keptcode/php81fpm:8.1.34
+    build: .
     container_name: php81fpm-php
     working_dir: /usr/share/nginx/html
     restart: always

@@ -18,7 +18,7 @@ services:
       - database_network
 
 networks:
-  frontend_network:
+  database_network:
     ipam:
       driver: default
       config:
