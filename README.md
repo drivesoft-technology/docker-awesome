@@ -122,13 +122,21 @@ See each folder's README for details.
 
 ## docker-install
 
-| Script | Ubuntu |
-|---|---|
-| `install-docker-engine-on-ubuntuXX.sh` | 20, 22, 24, 26 |
-| `install-docker-compose-on-ubuntuXX.sh` (standalone v1) | 20, 22 |
-| `install-nginx-on-ubuntuXX.sh` | 22, 24, 26 |
-| `install-nodejs-NN-on-ubuntuXX.sh` | Node 20, 22, 24 |
-| `install-phpNN-fpm-and-composer-on-ubuntuXX.sh` | PHP 7.4, 8.0 – 8.5 |
+Versions each script installs (checked 2026-12-09):
+
+| Script | Ubuntu 20.04 | 22.04 | 24.04 | 26.04 |
+|---|---|---|---|---|
+| `install-docker-engine-on-ubuntuXX.sh` (+ `docker compose` plugin) | 28.1.1 | 29.10.1 | 29.10.1 | 29.10.1 |
+| `install-docker-compose-on-ubuntuXX.sh` (standalone `docker-compose`) | v5.8.1 | v5.8.1 | v5.8.1 | v5.8.1 |
+| `install-nginx-on-ubuntuXX.sh` (nginx.org) | 1.28.0 | 1.30.8 | 1.30.8 | 1.30.8 |
+| `install-nodejs-NN-on-ubuntuXX.sh` (NN = 20, 22, 24) | ✓ | ✓ | ✓ | ✓ |
+| `install-phpNN-fpm-and-composer-on-ubuntuXX.sh` | 7.4 | 7.4, 8.0 – 8.5 | 7.4, 8.0 – 8.5 | 8.5 |
+
+- Node.js: 20.20.2 (end-of-life), 22.23.5, 24.23.0 from NodeSource, with the latest npm the version supports.
+- PHP: FPM + mysql, redis, mongodb, zip, gd extensions and Composer 2.11.3.
+  22.04 / 24.04 use the `ondrej/php` PPA (7.4.33, 8.0.30, 8.1.34, 8.2.36, 8.3.37, 8.4.28, 8.5.13).
+  The PPA does not publish for 20.04 or 26.04, so those use Ubuntu's own PHP (7.4.3 and 8.5.4).
+- Ubuntu 20.04 is end-of-life: Docker and nginx.org no longer publish newer versions for it.
 
 Run with `bash docker-install/<script>.sh`. Pick the file that matches your Ubuntu version in [`docker-install/`](docker-install).
 

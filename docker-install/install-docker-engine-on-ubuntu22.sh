@@ -1,10 +1,11 @@
 #!/bin/sh
 
+# Docker Engine CE 29.10.1 + docker compose plugin
 sudo apt-get update
 sudo apt-get install ca-certificates curl gnupg -y
 
 sudo install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg
 sudo chmod a+r /etc/apt/keyrings/docker.gpg
 
 echo \
@@ -15,7 +16,7 @@ echo \
 sudo apt-get update
 sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
 
-docker --version
+docker --version # Docker version 29.10.1
 
 sudo systemctl enable --now docker
 sudo usermod -aG docker $(whoami)

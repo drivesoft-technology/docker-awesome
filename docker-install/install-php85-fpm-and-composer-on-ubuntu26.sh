@@ -1,19 +1,18 @@
 #!/bin/sh
 
+# Ubuntu 26.04: PHP 8.5 from Ubuntu's own archive (the ondrej/php PPA does not publish for 26.04 yet)
 sudo apt update -y && sudo apt upgrade -y
+sudo apt install software-properties-common curl -y
+sudo add-apt-repository universe -y
+sudo apt update -y
 
-sudo apt install software-properties-common -y
-sudo add-apt-repository universe
+# PHP 8.5.4 (FPM)
+sudo apt install php8.5-fpm php8.5-cli php8.5-mysql php-redis php-mongodb php8.5-zip php8.5-gd -y
+php -v # PHP 8.5.4 (cli)
 
-sudo apt update
-sudo apt install php-fpm -y
-
-# PHP 8.5.4 (cli)
-php -v # PHP 8.5.4 (cli) (built: May 25 2026 12:19:37) (NTS)
-
-# Composer version 2.10.2
+# Composer version 2.11.3
 curl -sS https://getcomposer.org/installer | php
 chmod +x composer.phar
 
-mv composer.phar /usr/local/bin/composer
-composer -V # Composer version 2.10.2 2026-07-01 11:24:45
+sudo mv composer.phar /usr/local/bin/composer
+composer -V # Composer version 2.11.3
