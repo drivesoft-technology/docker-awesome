@@ -12,7 +12,7 @@ cd /build/docker-awesome
 ```
 
 
-Install Docker Engine CE v18.06.1 (Free Version)
+Install Docker Engine CE + Docker Compose plugin (Free Version)
 ---------------------------------------------------
 
 ```
@@ -20,22 +20,22 @@ bash docker-install/install-docker-engine-on-ubuntu22.sh
 ```
 
 
-Install Docker Compose v1.22.0
+Build and run PHP 7.4.33 (FPM) + MongoDB driver 1.20.1 + Nginx 1.31.10
 ---------------------------------------------------
 
-```
-bash docker-install/install-docker-compose-on-ubuntu22.sh
-```
-
-
-Build MongoDB PHP Mobule.
----------------------------------------------------
+The first `up` builds the PHP image (Composer and the MongoDB driver are compiled in), which takes a few minutes.
 
 ```
-docker build -t build/:7.4.33 .
+sudo docker compose -f docker-build/mongodb-with-php74/docker-compose.yml up -d
 ```
 
+```
+http://[IP ADDRESS]:81 << Demo. Nginx v1.31.10-alpine3.24 + PHP v7.4.33 (version and extensions page)
+127.0.0.1:91           << PHP-FPM (this machine only)
+```
+
+Stop it:
 
 ```
-docker stop docker-php74mongo && docker rm docker-php74mongo
+sudo docker compose -f docker-build/mongodb-with-php74/docker-compose.yml down
 ```

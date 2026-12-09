@@ -12,19 +12,11 @@ cd /build/docker-awesome
 ```
 
 
-Install Docker Engine CE v27.1.2 (Free Version)
+Install Docker Engine CE + Docker Compose plugin (Free Version)
 ---------------------------------------------------
 
 ```
 bash docker-install/install-docker-engine-on-ubuntu24.sh
-```
-
-
-Install Docker Compose v2.29.1
----------------------------------------------------
-
-```
-bash docker-install/install-docker-compose-on-ubuntu24.sh
 ```
 
 

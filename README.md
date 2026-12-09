@@ -39,12 +39,13 @@ Stop it with `sudo docker compose -f <folder>/docker-compose.yml down`.
 
 Nginx serves `nginx/www` on `http://[IP ADDRESS]:81` (a page with the PHP version and extensions); PHP-FPM is also published on `127.0.0.1:91` (this machine only).
 The first `up` builds the PHP image from the folder's Dockerfile, which takes a few minutes.
+`phalcon5-with-php81` … `php84` pull the prebuilt `keptcode/php8Xphalcon5:5.24.1` images (amd64 + arm64) from Docker Hub instead.
 
 | Folder | PHP | Extras |
 |---|---|---|
 | `php74fpm-with-nginx` | 7.4.33 | Composer, MongoDB driver |
 | `php80fpm-with-nginx` | 8.0.30 | Composer, MongoDB driver |
-| `php81fpm-with-nginx` | 8.1.34 | Composer, Redis, MongoDB driver |
+| `php81fpm-with-nginx` | 8.1.34 (end-of-life) | Composer, Redis, MongoDB driver |
 | `php82fpm-with-nginx` | 8.2.36 | 〃 |
 | `php83fpm-with-nginx` | 8.3.37 | 〃 |
 | `php84fpm-with-nginx` | 8.4.28 | 〃 |
@@ -134,7 +135,7 @@ Versions each script installs (checked 2026-12-09):
 | `install-nodejs-NN-on-ubuntuXX.sh` (NN = 20, 22, 24) | ✓ | ✓ | ✓ | ✓ |
 | `install-phpNN-fpm-and-composer-on-ubuntuXX.sh` | 7.4 | 7.4, 8.0 – 8.5 | 7.4, 8.0 – 8.5 | 8.5 |
 
-- Node.js: 20.20.2 (end-of-life), 22.23.5, 24.23.0 from NodeSource, with the latest npm the version supports.
+- Node.js: 20.20.2 (end-of-life), 22.24.0, 24.24.0 from NodeSource, with the latest npm the version supports.
 - PHP: FPM + mysql, redis, mongodb, zip, gd extensions and Composer 2.11.3.
   22.04 / 24.04 use the `ondrej/php` PPA (7.4.33, 8.0.30, 8.1.34, 8.2.36, 8.3.37, 8.4.28, 8.5.13).
   The PPA does not publish for 20.04 or 26.04, so those use Ubuntu's own PHP (7.4.3 and 8.5.4).
@@ -149,4 +150,4 @@ Database, PHP-FPM and PhpMyAdmin ports listen on `127.0.0.1` only, so other mach
 From another machine, use an SSH tunnel, e.g. `ssh -L 8080:127.0.0.1:8080 user@server`, then open `http://127.0.0.1:8080`.
 The WordPress stacks read passwords from `.env` (not committed); the other demo stacks still use simple hardcoded passwords such as `123456`: change them before running on a public server.
 node-mongo-api checks passwords (stored as scrypt hashes) and signs tokens with `JWT_SECRET`: see `project-demo/node-mongo-api/deploy/note.txt`.
-The PHP 7.x stacks (`docker-php/`, `nginx-php7-fpm`, `php7-example`, `phalcon-php7-fpm`, and PHP 7.4/8.0 in `docker-build/`) run end-of-life PHP with no security fixes: use them for local testing only.
+The PHP 7.x stacks (`docker-php/`, `nginx-php7-fpm`, `php7-example`, `phalcon-php7-fpm`, and PHP 7.4/8.0/8.1 in `docker-build/`) run end-of-life PHP with no security fixes: use them for local testing only.
