@@ -85,4 +85,5 @@ services:
 
 networks:
   php83fpm_wordpress_network:
-    driver: bridge
+    ipam:
+      driver: default

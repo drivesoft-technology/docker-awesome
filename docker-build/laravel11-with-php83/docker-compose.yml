@@ -46,4 +46,5 @@ services:
 
 networks:
   php83fpm_nginx_network:
-    driver: bridge
+    ipam:
+      driver: default
