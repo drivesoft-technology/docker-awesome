@@ -40,7 +40,7 @@ cd laravelapp && composer install && php artisan key:generate
 ```
 
 ```
-http://[IP ADDRESS] << Demo. Laravel 5.7 (Nginx v1.15.4-alpine + PHP v7.2.34)
+http://[IP ADDRESS] << Demo. Laravel 5.7 (Nginx v1.31.10-alpine3.24 + PHP v7.2.34)
 
-http://[IP ADDRESS]:8080 << Demo. PhpMyAdmin v4.8.3
+http://[IP ADDRESS]:8080 << Demo. PhpMyAdmin v5.2.3
 ```

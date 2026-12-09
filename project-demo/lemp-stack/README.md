@@ -28,9 +28,9 @@ sudo docker compose -f project-demo/lemp-stack/docker-compose.yml up -d
 ```
 
 ```
-http://[IP ADDRESS] << Demo. Nginx v1.15.4-alpine
+http://[IP ADDRESS] << Demo. Nginx v1.31.10-alpine3.24
 
 http://[IP ADDRESS]/info.php << Demo. PHP v7.2.10 (Info) 
 
-http://[IP ADDRESS]:8080 << Demo. PhpMyAdmin v4.8.3
+http://[IP ADDRESS]:8080 << Demo. PhpMyAdmin v5.2.3
 ```

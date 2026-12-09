@@ -20,7 +20,7 @@ bash docker-install/install-docker-engine-on-ubuntu22.sh
 ```
 
 
-Install Nginx v1.15.4-alpine
+Install Nginx v1.31.10-alpine3.24
 ---------------------------------------------------
 
 ```
@@ -28,5 +28,5 @@ sudo docker compose -f docker-compose/nginx-example/docker-compose.yml up -d
 ```
 
 ```
-http://[IP ADDRESS] << Demo. Nginx v1.15.4-alpinene
+http://[IP ADDRESS] << Demo. Nginx v1.31.10-alpine3.24
 ```

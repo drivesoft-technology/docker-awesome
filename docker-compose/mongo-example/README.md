@@ -20,7 +20,7 @@ bash docker-install/install-docker-engine-on-ubuntu22.sh
 ```
 
 
-Install MongoDB v4.1.3
+Install MongoDB v8.3.18
 ---------------------------------------------------
 
 ```

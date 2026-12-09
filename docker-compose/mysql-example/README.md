@@ -20,7 +20,7 @@ bash docker-install/install-docker-engine-on-ubuntu22.sh
 ```
 
 
-Install MySQL v5.7.23 + PhpMyAdmin v4.8.3
+Install MySQL v8.4.13 + PhpMyAdmin v5.2.3
 ---------------------------------------------------
 
 ```
@@ -28,5 +28,5 @@ sudo docker compose -f docker-compose/mysql-example/docker-compose.yml up -d
 ```
 
 ```
-http://[IP ADDRESS]:8080 << Demo. PhpMyAdmin v4.8.3
+http://[IP ADDRESS]:8080 << Demo. PhpMyAdmin v5.2.3
 ```

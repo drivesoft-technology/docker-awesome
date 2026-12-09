@@ -20,7 +20,7 @@ bash docker-install/install-docker-engine-on-ubuntu22.sh
 ```
 
 
-Install Node v8.9.4-alpine
+Install Node v24.22.3-alpine
 ---------------------------------------------------
 
 ```

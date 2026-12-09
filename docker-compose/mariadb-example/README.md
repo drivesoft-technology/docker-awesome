@@ -28,7 +28,7 @@ bash docker-install/install-docker-compose-on-ubuntu24.sh
 ```
 
 
-Install MariaDB v11.8.3 + PhpMyAdmin v5.2.2
+Install MariaDB v12.3.4 + PhpMyAdmin v5.2.3
 ---------------------------------------------------
 
 ```
@@ -36,5 +36,5 @@ sudo docker-compose -f docker-compose/mariadb-example/docker-compose.yml up -d
 ```
 
 ```
-http://[IP ADDRESS]:8080 << Demo. PhpMyAdmin v5.2.2
+http://[IP ADDRESS]:8080 << Demo. PhpMyAdmin v5.2.3
 ```

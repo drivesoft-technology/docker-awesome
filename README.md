@@ -48,23 +48,23 @@ The first `up` builds the PHP image from the folder's Dockerfile, which takes a 
 | `php82fpm-with-nginx` | 8.2.36 | 〃 |
 | `php83fpm-with-nginx` | 8.3.37 | 〃 |
 | `php84fpm-with-nginx` | 8.4.28 | 〃 |
-| `php85fpm-with-nginx` | 8.5.12 | 〃 |
+| `php85fpm-with-nginx` | 8.5.13 | 〃 |
 | `phalcon5-with-php74` | 7.4.33 | Phalcon 5.4.0, Composer, MongoDB driver |
 | `phalcon5-with-php80` | 8.0.30 | Phalcon 5.11.1, Composer, MongoDB driver |
-| `phalcon5-with-php81` … `phalcon5-with-php85` | 8.1.34 … 8.5.12 | Phalcon 5.23.0, Composer, Redis, MongoDB driver |
+| `phalcon5-with-php81` … `phalcon5-with-php85` | 8.1.34 … 8.5.13 | Phalcon 5.23.0, Composer, Redis, MongoDB driver |
 | `mongodb-with-php74` | 7.4.33 | Composer, MongoDB driver |
-| `mongodb-with-php83` | 8.3.16 | Composer, MongoDB driver |
-| `laravel11-with-php83` | 8.3.31 | Composer, MongoDB driver (base for a Laravel 11 app, Laravel not included) |
+| `mongodb-with-php83` | 8.3.37 | Composer, MongoDB driver |
+| `laravel11-with-php83` | 8.3.37 | Composer, MongoDB driver (base for a Laravel 11 app, Laravel not included) |
 
-**WordPress** (`php82fpm-with-wordpress`, `php83fpm-with-wordpres`): PHP 8.2 / 8.3 + MariaDB 11.6.2. `www/` holds a `phpinfo()` page: put WordPress there.
+**WordPress** (`php82fpm-with-wordpress`, `php83fpm-with-wordpres`): PHP 8.2 / 8.3 + MariaDB 12.3.4. `www/` holds a `phpinfo()` page: put WordPress there.
 
 ```
 http://[IP ADDRESS]        << Nginx + PHP-FPM
-http://[IP ADDRESS]:18000  << PhpMyAdmin v5.2.1
-[IP ADDRESS]:13306         << MariaDB v11.6.2
+http://[IP ADDRESS]:18000  << PhpMyAdmin v5.2.3
+[IP ADDRESS]:13306         << MariaDB v12.3.4
 ```
 
-**Node REST API** (`node-with-restapi`): Node 22.13.1 + Express. Install dependencies first:
+**Node REST API** (`node-with-restapi`): Node 24.22.3 + Express. Install dependencies first:
 
 ```
 cd docker-build/node-with-restapi/app && npm install && cd -
@@ -78,15 +78,15 @@ http://[IP ADDRESS]:81  << REST API
 
 ## project-demo
 
-These demos use older images (PHP 7.2.10, Nginx 1.15).
+PHP stays on 7.2.10 (WordPress on PHP 7.3); Nginx, MariaDB, MongoDB and PhpMyAdmin use the current images.
 
 | Folder | Services | URLs |
 |---|---|---|
-| `lemp-stack` | Nginx, PHP-FPM, MariaDB 10.3.9, PhpMyAdmin 4.8.3 | `:80`, `:80/info.php`, `:8080` PhpMyAdmin |
-| `multi-domain` | Nginx balancer → 4 Nginx sites, PHP-FPM, MariaDB 10.3.10, MongoDB 4.1.3, PhpMyAdmin 4.8.3 | `:80` balancer, `:8000` – `:8003` sites, `:8080` PhpMyAdmin |
+| `lemp-stack` | Nginx, PHP-FPM, MariaDB 12.3.4, PhpMyAdmin 5.2.3 | `:80`, `:80/info.php`, `:8080` PhpMyAdmin |
+| `multi-domain` | Nginx balancer → 4 Nginx sites, PHP-FPM, MariaDB 12.3.4, MongoDB 8.3.18, PhpMyAdmin 5.2.3 | `:80` balancer, `:8000` – `:8003` sites, `:8080` PhpMyAdmin |
 | `load-balancing-layer-4` | HAProxy 1.8.14 → 2 Nginx, PHP-FPM | `:80`, `:8000` HAProxy stats, `:8001` / `:8002` servers |
-| `wordpress-stack` | Nginx, WordPress (PHP 7.3), MariaDB 10.3.9, MongoDB 4.1.3, PhpMyAdmin 4.8.3 | `:8100`, `:8080` PhpMyAdmin |
-| `node-mongo-api` | Node 8.9.4, MongoDB 4.1.3 | `:8000` |
+| `wordpress-stack` | Nginx, WordPress (PHP 7.3), MariaDB 12.3.4, MongoDB 8.3.18, PhpMyAdmin 5.2.3 | `:8100`, `:8080` PhpMyAdmin |
+| `node-mongo-api` | Node 24.22.3, MongoDB 8.3.18 | `:8000` |
 
 `wordpress-stack` copies WordPress into `www/` on first start.
 
@@ -95,20 +95,20 @@ These demos use older images (PHP 7.2.10, Nginx 1.15).
 
 | Folder | Image | Port |
 |---|---|---|
-| `nginx-example` | Nginx 1.15.12-alpine | `:80` |
-| `nginx-php7-fpm` | Nginx 1.15.4-alpine + PHP 7.2.10 (FPM) | `:80` |
-| `phalcon-php7-fpm` | Nginx 1.15.4-alpine + PHP 7.2.34 (FPM) + Phalcon 3.4.5, built on first `up` | `:80` |
+| `nginx-example` | Nginx 1.31.10-alpine3.24 | `:80` |
+| `nginx-php7-fpm` | Nginx 1.31.10-alpine3.24 + PHP 7.2.10 (FPM) | `:80` |
+| `phalcon-php7-fpm` | Nginx 1.31.10-alpine3.24 + PHP 7.2.34 (FPM) + Phalcon 3.4.5, built on first `up` | `:80` |
 | `php7-example` | PHP 7.2.10 (FPM) | `:9000` |
-| `node-example` | Node 8.9.4-alpine + Express | `:8000` |
-| `mysql-example` | MySQL 5.7.23 + PhpMyAdmin 4.8.3 | `:3306`, `:8080` |
-| `mariadb-example` | MariaDB 11.8.3 + PhpMyAdmin 5.2.2 | `:3306`, `:8080` |
-| `mongo-example` | MongoDB 4.1.3 | `:27017` |
-| `redis-example` | Redis 4.0.11-alpine | `:6379` |
+| `node-example` | Node 24.22.3-alpine + Express | `:8000` |
+| `mysql-example` | MySQL 8.4.13 + PhpMyAdmin 5.2.3 | `:3306`, `:8080` |
+| `mariadb-example` | MariaDB 12.3.4 + PhpMyAdmin 5.2.3 | `:3306`, `:8080` |
+| `mongo-example` | MongoDB 8.3.18 | `:27017` |
+| `redis-example` | Redis 8.6.8-alpine | `:6379` |
 
 
 ## docker-php
 
-PHP 7.2.34 (FPM, Composer) + Nginx 1.15.4 + MariaDB 10.3.10 + PhpMyAdmin 4.8.3. The first `up` builds the PHP image.
+PHP 7.2.34 (FPM, Composer) + Nginx 1.31.10 + MariaDB 12.3.4 + PhpMyAdmin 5.2.3. The first `up` builds the PHP image.
 All three use the same container names and ports (`:80`, `:443`, `:3306`, `:8080`, `:9000`), so run one at a time.
 
 | Folder | Framework | Setup |
@@ -128,7 +128,7 @@ Versions each script installs (checked 2026-12-09):
 |---|---|---|---|---|
 | `install-docker-engine-on-ubuntuXX.sh` (+ `docker compose` plugin) | 28.1.1 | 29.10.1 | 29.10.1 | 29.10.1 |
 | `install-docker-compose-on-ubuntuXX.sh` (standalone `docker-compose`) | v5.8.1 | v5.8.1 | v5.8.1 | v5.8.1 |
-| `install-nginx-on-ubuntuXX.sh` (nginx.org) | 1.28.0 | 1.30.8 | 1.30.8 | 1.30.8 |
+| `install-nginx-on-ubuntuXX.sh` (nginx.org mainline; stable on 20.04) | 1.28.0 | 1.31.10 | 1.31.10 | 1.31.10 |
 | `install-nodejs-NN-on-ubuntuXX.sh` (NN = 20, 22, 24) | ✓ | ✓ | ✓ | ✓ |
 | `install-phpNN-fpm-and-composer-on-ubuntuXX.sh` | 7.4 | 7.4, 8.0 – 8.5 | 7.4, 8.0 – 8.5 | 8.5 |
 
