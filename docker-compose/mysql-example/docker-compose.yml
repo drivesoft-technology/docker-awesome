@@ -41,5 +41,3 @@ networks:
   database_network:
     ipam:
       driver: default
-      config:
-        - subnet: 172.29.0.0/24
