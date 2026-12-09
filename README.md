@@ -30,10 +30,9 @@ Stop it with `sudo docker compose -f <folder>/docker-compose.yml down`.
 | [`docker-build/`](docker-build) | Current stacks: Nginx + PHP 7.4 – 8.5, Phalcon 5, MongoDB, Laravel 11, WordPress, Node REST API |
 | [`project-demo/`](project-demo) | Multi-service demos: LEMP, multi-domain, layer 4 load balancing, WordPress, Node + MongoDB |
 | [`docker-compose/`](docker-compose) | Single-service examples: Nginx, PHP, Node, MySQL, MariaDB, MongoDB, Redis |
-| [`docker-install/`](docker-install) | Install scripts for Ubuntu: Docker, Nginx, Node.js, PHP + Composer, ctop |
-| [`docker-files/`](docker-files) | Prebuilt PHP extensions (Phalcon 5.3.1, MongoDB 1.17.0, PSR 1.2.0) for PHP 7.4 – 8.2 |
+| [`docker-install/`](docker-install) | Install scripts for Ubuntu: Docker, Nginx, Node.js, PHP + Composer |
+| [`docker-files/`](docker-files) | Prebuilt PHP extension binaries (`.so`: Phalcon 5.3.1, MongoDB 1.17.0, PSR 1.2.0) for PHP 7.4 – 8.2 |
 | [`docker-php/`](docker-php) | PHP 7.2 framework stacks: Laravel 5.7, Phalcon 3, Yii |
-| [`ubuntu-install/`](ubuntu-install) | Legacy, see [below](#legacy) |
 
 
 ## docker-build
@@ -124,12 +123,11 @@ See each folder's README for details.
 
 | Script | Ubuntu |
 |---|---|
-| `install-docker-engine-on-ubuntuXX.sh` | 20, 22, 24, 26 (also `…-on-gcp-with-debian9.sh`) |
-| `install-docker-compose-on-ubuntuXX.sh` (standalone v1) | 20, 22 (also `…-on-gce.sh`) |
+| `install-docker-engine-on-ubuntuXX.sh` | 20, 22, 24, 26 |
+| `install-docker-compose-on-ubuntuXX.sh` (standalone v1) | 20, 22 |
 | `install-nginx-on-ubuntuXX.sh` | 22, 24, 26 |
-| `install-nodejs-NN-on-ubuntuXX.sh` | Node 16, 18, 20, 22, 24 |
+| `install-nodejs-NN-on-ubuntuXX.sh` | Node 20, 22, 24 |
 | `install-phpNN-fpm-and-composer-on-ubuntuXX.sh` | PHP 7.4, 8.0 – 8.5 |
-| `install-ctop-monitor.sh` | Container monitor (`ctop`) |
 
 Run with `bash docker-install/<script>.sh`. Pick the file that matches your Ubuntu version in [`docker-install/`](docker-install).
 
@@ -137,7 +135,6 @@ Run with `bash docker-install/<script>.sh`. Pick the file that matches your Ubun
 ## Legacy
 
 - `docker-compose/phalcon-php7-fpm` uses `codestep/php7fpm`, which is no longer on Docker Hub, so it does not start.
-- `ubuntu-install/` installs Node 6 / 8 / 9 on Ubuntu 18.04.
 
 
 ## Security
