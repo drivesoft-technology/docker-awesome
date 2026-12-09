@@ -51,7 +51,7 @@ The first `up` builds the PHP image from the folder's Dockerfile, which takes a 
 | `php85fpm-with-nginx` | 8.5.13 | 〃 |
 | `phalcon5-with-php74` | 7.4.33 | Phalcon 5.4.0, Composer, MongoDB driver |
 | `phalcon5-with-php80` | 8.0.30 | Phalcon 5.11.1, Composer, MongoDB driver |
-| `phalcon5-with-php81` … `phalcon5-with-php85` | 8.1.34 … 8.5.13 | Phalcon 5.24.1 (the Docker Hub images for 8.1–8.4 still ship 5.23.0 until rebuilt), Composer, Redis, MongoDB driver |
+| `phalcon5-with-php81` … `phalcon5-with-php85` | 8.1.34 … 8.5.13 | Phalcon 5.24.1, Composer, Redis, MongoDB driver |
 | `mongodb-with-php74` | 7.4.33 | Composer, MongoDB driver |
 | `mongodb-with-php83` | 8.3.37 | Composer, MongoDB driver |
 | `laravel11-with-php83` | 8.3.37 | Composer, MongoDB driver (base for a Laravel 11 app, Laravel not included) |
