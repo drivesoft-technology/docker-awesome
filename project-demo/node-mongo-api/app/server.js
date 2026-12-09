@@ -42,24 +42,26 @@ app.get ('/', function (req, res) {
 
 app.use (function (req, res, next) {
 
-    var ip  = req.headers ['x-forwarded-for'] || req.connection.remoteAddress || req.socket.remoteAddress;
-    // console.log({ method: req.method, ip: ip.substring(7), path: req.originalUrl });
-    
-    res.header ('Access-Control-Allow-Origin', '*');
-    res.header ('Access-Control-Allow-Methods', 'POST, GET, PUT, DELETE, OPTIONS');
-    res.header ('Access-Control-Allow-Headers', 'Content-Type, Accept, x-access-token');
-    res.header ('Access-Control-Allow-Credentials', true);
+    // CORS only for the origin named in CORS_ORIGIN (e.g. https://app.example.com); none by default
+    if (service.corsOrigin) {
+        res.header ('Access-Control-Allow-Origin', service.corsOrigin);
+        res.header ('Vary', 'Origin');
+        res.header ('Access-Control-Allow-Methods', 'POST, GET, PUT, DELETE, OPTIONS');
+        res.header ('Access-Control-Allow-Headers', 'Content-Type, Accept, x-access-token');
+        if (req.method === 'OPTIONS') return res.sendStatus(204); // preflight needs no token
+    }
 
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     res.setHeader('Pragma', 'no-cache');
     res.setHeader('Expires', 0);
-    
+
     next ();
-    
+
 });
 
 app.use (function (req, res, next) {
-    var online_token = req.body.online_token || req.query.online_token || req.headers ['x-access-token'];
+    // header only: a token in the URL or body ends up in access logs and browser history
+    var online_token = req.headers ['x-access-token'];
     if (online_token && typeof online_token !== 'undefined') {
         jwt.verify (online_token, service.secret, { algorithms: ['HS256'] }, function (err, decoded) {
             if (err) {
@@ -67,7 +69,7 @@ app.use (function (req, res, next) {
                 return res.json ({ status: 403, message: 'Access Denied!' });
             } else {
                 if (decoded._id) {
-                    // console.log(decoded);
+                    req.auth = decoded; // routers read the caller's email from here
                     next(); // ได้ไปต่อ
                 } else {
                     // console.log ({ status: 403, message: 'Access Denied!' });

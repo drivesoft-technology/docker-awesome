@@ -1,8 +1,9 @@
 FROM php:8.3.37-fpm
 LABEL maintainer="Eakkabin Jaikeawma <eakakbin.max@outlook.com>"
 
+# Pull in Debian security fixes released after the php base image was built
 RUN set -xe && \
-    apt-get update && apt-get install -y build-essential curl git gzip --no-install-recommends && \
+    apt-get update && apt-get upgrade -y && apt-get install -y build-essential curl git gzip --no-install-recommends && \
     docker-php-ext-install -j$(nproc) iconv pdo mysqli pdo_mysql sockets && \
     # Download PHP Composer
     EXPECTED="$(curl -fsSL https://composer.github.io/installer.sig)" && \

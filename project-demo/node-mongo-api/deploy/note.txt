@@ -18,10 +18,15 @@ db.createCollection("col_user", { capped : true, size : 6142800, max : 10000 })
 # Passwords are stored as scrypt hashes. Make one first (in another terminal):
 #   docker exec docker-node node -e "console.log(require('./setting/password').hash('admin'))"
 db.col_user.insertMany([{ username : "admin", password : "<paste the scrypt$... hash here>", email : "example@email.com", firstname : "admin", lastname : "developer", status : "A" }])
+# Only admins (col_auth.admin = 1) may list users at GET /v1.0/users
+db.col_auth.insertOne({ email : "example@email.com", admin : 1 })
 
-# Get a token (POST email + password), then send it as the x-access-token header
+# Get a token (POST email + password), then send it as the x-access-token header (not in the URL or body)
 #   curl -X POST -H 'Content-Type: application/json' -d '{"email":"example@email.com","password":"admin"}' http://127.0.0.1:8000/v1.0/auth/token
-# Set JWT_SECRET in the node service to keep tokens valid across restarts.
+#   curl -H 'x-access-token: <token>' http://127.0.0.1:8000/v1.0/users
+# After 10 wrong passwords from one IP in 15 minutes, /auth/token answers 429 until the 15 minutes are up.
+# Set JWT_SECRET (keeps tokens valid across restarts) and CORS_ORIGIN (the one browser origin
+# allowed to call the API; empty = none) in a .env file next to docker-compose.yml.
 
 show collections
 

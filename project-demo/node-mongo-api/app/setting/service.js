@@ -20,6 +20,8 @@ module.exports = {
     'apiUrl'     : 'http://0.0.0.0:8000',
     // set JWT_SECRET to keep tokens valid across restarts; never commit the value
     'secret'     : process.env.JWT_SECRET || require('crypto').randomBytes(32).toString('hex'),
+    // browser origin allowed to call the API (CORS); empty = same origin only
+    'corsOrigin' : process.env.CORS_ORIGIN || '',
     'expires'    : (1440 * 1) // expires in 24 hours (1440:24 hours)
     
 };

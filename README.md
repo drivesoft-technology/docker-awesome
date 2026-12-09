@@ -87,7 +87,7 @@ PHP-FPM runs PHP 8.5.13 and WordPress 7.2 runs on PHP 8.5; Nginx, MariaDB, Mongo
 |---|---|---|
 | `lemp-stack` | Nginx, PHP-FPM, MariaDB 12.3.4, PhpMyAdmin 5.2.3 | `:80`, `:80/info.php`, `127.0.0.1:8080` PhpMyAdmin |
 | `multi-domain` | Nginx balancer → 4 Nginx sites, PHP-FPM, MariaDB 12.3.4, MongoDB 8.3.18, PhpMyAdmin 5.2.3 | `:80` balancer, `:8000` – `:8003` sites, `127.0.0.1:8080` PhpMyAdmin |
-| `load-balancing-layer-4` | HAProxy 3.4.9 → 2 Nginx, PHP-FPM | `:80`, `:8000` HAProxy stats, `:8001` / `:8002` servers |
+| `load-balancing-layer-4` | HAProxy 3.4.9 → 2 Nginx, PHP-FPM | `:80`, `127.0.0.1:8000` HAProxy stats, `:8001` / `:8002` servers |
 | `wordpress-stack` | Nginx, WordPress 7.2 (PHP 8.5), MariaDB 12.3.4, MongoDB 8.3.18, PhpMyAdmin 5.2.3 | `:8100`, `127.0.0.1:8080` PhpMyAdmin |
 | `node-mongo-api` | Node 24.23.0, MongoDB 8.3.18 | `:8000` |
 
@@ -146,8 +146,9 @@ Run with `bash docker-install/<script>.sh`. Pick the file that matches your Ubun
 
 ## Security
 
-Database, PHP-FPM and PhpMyAdmin ports listen on `127.0.0.1` only, so other machines cannot reach them.
+Database, PHP-FPM, PhpMyAdmin and HAProxy stats ports listen on `127.0.0.1` only, so other machines cannot reach them.
 From another machine, use an SSH tunnel, e.g. `ssh -L 8080:127.0.0.1:8080 user@server`, then open `http://127.0.0.1:8080`.
 The WordPress stacks read passwords from `.env` (not committed); the other demo stacks still use simple hardcoded passwords such as `123456`: change them before running on a public server.
-node-mongo-api checks passwords (stored as scrypt hashes) and signs tokens with `JWT_SECRET`: see `project-demo/node-mongo-api/deploy/note.txt`.
+node-mongo-api checks passwords (stored as scrypt hashes), allows 10 wrong passwords per IP per 15 minutes, takes the token only from the `x-access-token` header, lets only admins list users, and reads `JWT_SECRET` / `CORS_ORIGIN` from `.env` (see `.env.example` and `deploy/note.txt`).
+Every nginx server block hides the nginx version (`server_tokens off`) and refuses dotfiles such as `.env` and `.git` (`.well-known` stays reachable).
 The PHP 7.x stacks (`docker-php/`, `nginx-php7-fpm`, `php7-example`, `phalcon-php7-fpm`, and PHP 7.4/8.0/8.1 in `docker-build/`) run end-of-life PHP with no security fixes: use them for local testing only.

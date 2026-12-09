@@ -26,6 +26,10 @@ services:
     environment:
       - VIRTUAL_PORT=8000
       - TERM=xterm
+      # optional, set in .env: JWT_SECRET keeps tokens valid across restarts,
+      # CORS_ORIGIN is the one browser origin allowed to call the API
+      - JWT_SECRET=${JWT_SECRET:-}
+      - CORS_ORIGIN=${CORS_ORIGIN:-}
     volumes:
      - ./app:/usr/src/app
      - /usr/src/app/node_modules # keep the image's node_modules under the ./app mount

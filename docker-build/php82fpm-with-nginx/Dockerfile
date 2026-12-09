@@ -3,8 +3,9 @@ LABEL maintainer="Eakkabin Jaikeawma <eakakbin.max@outlook.com>"
 
 ENV TZ=Asia/Bangkok
 
+# Pull in Debian security fixes released after the php base image was built
 RUN set -xe && \
-    apt-get update && apt-get install -y build-essential curl git gzip libzip-dev zip libonig-dev --no-install-recommends && \
+    apt-get update && apt-get upgrade -y && apt-get install -y build-essential curl git gzip libzip-dev zip libonig-dev --no-install-recommends && \
     docker-php-ext-install -j$(nproc) iconv pdo mysqli pdo_mysql mbstring sockets zip && \
     pecl install redis && \
     docker-php-ext-enable redis && \
