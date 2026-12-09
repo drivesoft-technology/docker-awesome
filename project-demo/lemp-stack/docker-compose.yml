@@ -14,7 +14,7 @@ services:
       - ./www:/usr/share/nginx/html
       - ./php7-ini/php7.ini:/usr/local/etc/php/php.ini
     ports:
-      - "9000:9000"
+      - "127.0.0.1:9000:9000"
     networks:
       - frontend_network
 
@@ -34,7 +34,7 @@ services:
       - ./database/mysql/backup:/backup
       - ./database/mysql/data:/var/lib/mysql
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     command: mariadbd --innodb-buffer-pool-size=20M
     networks:
       - frontend_network
@@ -52,7 +52,7 @@ services:
     links:
       - "mysql:mysql"
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
     networks:
       - frontend_network
 

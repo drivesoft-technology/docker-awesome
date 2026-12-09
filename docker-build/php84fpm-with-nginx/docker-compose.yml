@@ -16,7 +16,7 @@ services:
     volumes:
       - ./nginx/www:/usr/share/nginx/html
     ports:
-      - "91:9000"
+      - "127.0.0.1:91:9000"
     networks:
       - "php84fpm_nginx_network"
 

@@ -28,5 +28,5 @@ sudo docker compose -f docker-compose/mysql-example/docker-compose.yml up -d
 ```
 
 ```
-http://[IP ADDRESS]:8080 << Demo. PhpMyAdmin v5.2.3
+http://127.0.0.1:8080 << Demo. PhpMyAdmin v5.2.3 (this machine only)
 ```

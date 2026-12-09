@@ -33,7 +33,7 @@ services:
       - ./www:/usr/share/nginx/html
       - ./conf.d/php7.ini:/usr/local/etc/php/php.ini
     ports:
-      - "9000:9000"
+      - "127.0.0.1:9000:9000"
     networks:
       - frontend_network
 

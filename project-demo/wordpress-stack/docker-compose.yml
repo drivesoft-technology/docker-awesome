@@ -18,7 +18,7 @@ services:
       - ./database/backup/sql:/backup
       - ./database/sql:/var/lib/mysql
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     networks:
       - database_network
   
@@ -34,7 +34,7 @@ services:
       - ./database/backup/mongo:/backup
       - ./database/mongo:/data/db
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
     networks:
       - database_network
     command: mongod
@@ -47,14 +47,12 @@ services:
     restart: always
     environment:
       - PMA_HOST=mariadb
-      - PMA_USER=root
-      - PMA_PASSWORD=F8hflg9Hx@min61++
       - VIRTUAL_PORT=8080
       - TERM=xterm
     links:
       - "maria:mariadb"
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
     networks:
       - database_network
 
@@ -79,7 +77,7 @@ services:
       - ./www:/usr/share/nginx/html
       - ./conf.d/php7.ini:/usr/local/etc/php/php.ini
     ports:
-      - "9001:9000"
+      - "127.0.0.1:9001:9000"
     links:
       - "mongo:mongo"
       - "maria:mysql"

@@ -37,7 +37,7 @@ Stop it with `sudo docker compose -f <folder>/docker-compose.yml down`.
 
 ## docker-build
 
-Nginx serves `nginx/www` on `http://[IP ADDRESS]:81` (a `phpinfo()` page); PHP-FPM is also published on `:91`.
+Nginx serves `nginx/www` on `http://[IP ADDRESS]:81` (a `phpinfo()` page); PHP-FPM is also published on `127.0.0.1:91` (this machine only).
 The first `up` builds the PHP image from the folder's Dockerfile, which takes a few minutes.
 
 | Folder | PHP | Extras |
@@ -60,8 +60,8 @@ The first `up` builds the PHP image from the folder's Dockerfile, which takes a 
 
 ```
 http://[IP ADDRESS]        << Nginx + PHP-FPM
-http://[IP ADDRESS]:18000  << PhpMyAdmin v5.2.3
-[IP ADDRESS]:13306         << MariaDB v12.3.4
+http://127.0.0.1:18000   << PhpMyAdmin v5.2.3
+127.0.0.1:13306          << MariaDB v12.3.4
 ```
 
 **Node REST API** (`node-with-restapi`): Node 24.22.3 + Express. Install dependencies first:
@@ -82,10 +82,10 @@ PHP stays on 7.2.10 (WordPress on PHP 7.3); Nginx, MariaDB, MongoDB and PhpMyAdm
 
 | Folder | Services | URLs |
 |---|---|---|
-| `lemp-stack` | Nginx, PHP-FPM, MariaDB 12.3.4, PhpMyAdmin 5.2.3 | `:80`, `:80/info.php`, `:8080` PhpMyAdmin |
-| `multi-domain` | Nginx balancer → 4 Nginx sites, PHP-FPM, MariaDB 12.3.4, MongoDB 8.3.18, PhpMyAdmin 5.2.3 | `:80` balancer, `:8000` – `:8003` sites, `:8080` PhpMyAdmin |
+| `lemp-stack` | Nginx, PHP-FPM, MariaDB 12.3.4, PhpMyAdmin 5.2.3 | `:80`, `:80/info.php`, `127.0.0.1:8080` PhpMyAdmin |
+| `multi-domain` | Nginx balancer → 4 Nginx sites, PHP-FPM, MariaDB 12.3.4, MongoDB 8.3.18, PhpMyAdmin 5.2.3 | `:80` balancer, `:8000` – `:8003` sites, `127.0.0.1:8080` PhpMyAdmin |
 | `load-balancing-layer-4` | HAProxy 1.8.14 → 2 Nginx, PHP-FPM | `:80`, `:8000` HAProxy stats, `:8001` / `:8002` servers |
-| `wordpress-stack` | Nginx, WordPress (PHP 7.3), MariaDB 12.3.4, MongoDB 8.3.18, PhpMyAdmin 5.2.3 | `:8100`, `:8080` PhpMyAdmin |
+| `wordpress-stack` | Nginx, WordPress (PHP 7.3), MariaDB 12.3.4, MongoDB 8.3.18, PhpMyAdmin 5.2.3 | `:8100`, `127.0.0.1:8080` PhpMyAdmin |
 | `node-mongo-api` | Node 24.22.3, MongoDB 8.3.18 | `:8000` |
 
 `wordpress-stack` copies WordPress into `www/` on first start.
@@ -98,12 +98,12 @@ PHP stays on 7.2.10 (WordPress on PHP 7.3); Nginx, MariaDB, MongoDB and PhpMyAdm
 | `nginx-example` | Nginx 1.31.10-alpine3.24 | `:80` |
 | `nginx-php7-fpm` | Nginx 1.31.10-alpine3.24 + PHP 7.2.10 (FPM) | `:80` |
 | `phalcon-php7-fpm` | Nginx 1.31.10-alpine3.24 + PHP 7.2.34 (FPM) + Phalcon 3.4.5, built on first `up` | `:80` |
-| `php7-example` | PHP 7.2.10 (FPM) | `:9000` |
+| `php7-example` | PHP 7.2.10 (FPM) | `127.0.0.1:9000` |
 | `node-example` | Node 24.22.3-alpine + Express | `:8000` |
-| `mysql-example` | MySQL 8.4.13 + PhpMyAdmin 5.2.3 | `:3306`, `:8080` |
-| `mariadb-example` | MariaDB 12.3.4 + PhpMyAdmin 5.2.3 | `:3306`, `:8080` |
-| `mongo-example` | MongoDB 8.3.18 | `:27017` |
-| `redis-example` | Redis 8.6.8-alpine | `:6379` |
+| `mysql-example` | MySQL 8.4.13 + PhpMyAdmin 5.2.3 | `127.0.0.1:3306`, `127.0.0.1:8080` |
+| `mariadb-example` | MariaDB 12.3.4 + PhpMyAdmin 5.2.3 | `127.0.0.1:3306`, `127.0.0.1:8080` |
+| `mongo-example` | MongoDB 8.3.18 | `127.0.0.1:27017` |
+| `redis-example` | Redis 8.6.8-alpine | `127.0.0.1:6379` |
 
 
 ## docker-php
@@ -143,5 +143,6 @@ Run with `bash docker-install/<script>.sh`. Pick the file that matches your Ubun
 
 ## Security
 
-Demo stacks ship with hardcoded passwords (`MYSQL_ROOT_PASSWORD`, PhpMyAdmin) and publish database ports to the host.
-Change the passwords and remove the database `ports:` before running on a public server.
+Database, PHP-FPM and PhpMyAdmin ports listen on `127.0.0.1` only, so other machines cannot reach them.
+From another machine, use an SSH tunnel, e.g. `ssh -L 8080:127.0.0.1:8080 user@server`, then open `http://127.0.0.1:8080`.
+Demo stacks still ship with hardcoded passwords (`MYSQL_ROOT_PASSWORD`): change them before running on a public server.

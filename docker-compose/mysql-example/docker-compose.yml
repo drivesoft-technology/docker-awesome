@@ -16,7 +16,7 @@ services:
     volumes:
       - ./data:/var/lib/mysql
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     networks:
       - database_network
 
@@ -33,7 +33,7 @@ services:
     links:
       - "mysql:mysql"
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
     networks:
       - database_network
 

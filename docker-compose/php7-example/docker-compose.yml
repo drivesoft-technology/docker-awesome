@@ -13,7 +13,7 @@ services:
     volumes:
       - ./php7-ini/php7.ini:/usr/local/etc/php/php.ini
     ports:
-      - "9000:9000"
+      - "127.0.0.1:9000:9000"
     networks:
       - frontend_network
 

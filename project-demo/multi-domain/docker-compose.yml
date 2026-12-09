@@ -16,7 +16,7 @@ services:
       - ./../database/mongodb/backup:/backup
       - ./../database/mariadb/mongod.conf:/etc/mongod.conf
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
     networks:
       - database_network
 
@@ -37,7 +37,7 @@ services:
       - ./../database/mariadb/backup/database:/backup
 #     - ./../database/mariadb/mysql.cnf:/etc/mysql/my.cnf
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     command: mariadbd --innodb-buffer-pool-size=20M
     networks:
       - database_network
@@ -55,7 +55,7 @@ services:
     links:
       - "mariadb:mariadb"
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
     networks:
       - frontend_network
       - database_network
@@ -75,7 +75,7 @@ services:
       - ./site3.demo.com:/usr/share/nginx/html/site3
       - ./webserver/php7-ini/php7.ini:/usr/local/etc/php/php.ini
     ports:
-      - "9000:9000"
+      - "127.0.0.1:9000:9000"
     networks:
       - frontend_network
       - database_network
