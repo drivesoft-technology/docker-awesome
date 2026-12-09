@@ -1,7 +1,7 @@
 FROM php:8.5.13-fpm
 LABEL maintainer="Eakkabin Jaikeawma <eakakbin.max@outlook.com>"
 
-ARG PHALCON_VERSION=5.23.0
+ARG PHALCON_VERSION=5.24.1
 ENV TZ=Asia/Bangkok
 
 RUN set -xe && \

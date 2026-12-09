@@ -5,6 +5,7 @@ services:
 # ======================================================================
 
   php:
+    # Hub image still ships Phalcon 5.23.0; ./Dockerfile builds 5.24.1 (security fixes), rebuild to update
     image: keptcode/php84phalcon5:5.23.0
     container_name: php84fpm-phalcon5
     working_dir: /usr/share/nginx/html

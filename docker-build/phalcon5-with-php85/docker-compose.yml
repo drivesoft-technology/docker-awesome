@@ -1,11 +1,11 @@
 services:
 
 # ======================================================================
-# PHP 8.5.x | Phalcon 5.23.x
+# PHP 8.5.x | Phalcon 5.24.x
 # ======================================================================
 
   php:
-    image: build/php85phalcon5:5.23.0
+    image: build/php85phalcon5:5.24.1
     build: .
     container_name: php85fpm-phalcon5
     working_dir: /usr/share/nginx/html
