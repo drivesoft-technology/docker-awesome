@@ -78,3 +78,5 @@ services:
 
 networks:
   frontend_network:
+    ipam:
+      driver: default
