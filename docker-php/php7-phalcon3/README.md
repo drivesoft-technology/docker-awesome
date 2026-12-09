@@ -12,19 +12,11 @@ cd /build/docker-awesome
 ```
 
 
-Install Docker Engine CE v18.06.1 (Free Version)
+Install Docker Engine CE + Docker Compose plugin (Free Version)
 ---------------------------------------------------
 
 ```
-bash docker-install/install-docker-engine-on-ubuntu18.sh
-```
-
-
-Install Docker Compose v1.22.0
----------------------------------------------------
-
-```
-bash docker-install/install-docker-compose-on-ubuntu18.sh
+bash docker-install/install-docker-engine-on-ubuntu22.sh
 ```
 
 
@@ -32,23 +24,25 @@ Install LEMP Stack (Linux-Nginx-MariaDB-Php7)
 ---------------------------------------------------
 
 ```
-sudo docker-compose -f docker-phpframework/php7-phalcon3/docker-compose.yml up -d
+sudo docker compose -f docker-php/php7-phalcon3/docker-compose.yml up -d
 ```
 
 
 Install Phalcon Framework 3
 ---------------------------------------------------
 
-```
-docker exec -it docker-php7fpm sh 
+The PHP image includes the Phalcon 3.4.5 extension and Composer. Put your app in `www/`, then:
 
-cd phalconapp && composer install
+```
+docker exec -it docker-php7fpm sh
+
+cd <your app> && composer install
 ```
 
 ```
 http://[IP ADDRESS] << Demo. Nginx v1.15.4-alpine
 
-http://[IP ADDRESS]/info.php << Demo. PHP v7.2.10 (Info) 
+http://[IP ADDRESS]/info.php << Demo. PHP v7.2.34 (Info) 
 
 http://[IP ADDRESS]:8080 << Demo. PhpMyAdmin v4.8.3
 ```

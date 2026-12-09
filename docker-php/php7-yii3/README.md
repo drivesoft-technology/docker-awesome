@@ -12,19 +12,11 @@ cd /build/docker-awesome
 ```
 
 
-Install Docker Engine CE v18.06.1 (Free Version)
+Install Docker Engine CE + Docker Compose plugin (Free Version)
 ---------------------------------------------------
 
 ```
-bash docker-install/install-docker-engine-on-ubuntu18.sh
-```
-
-
-Install Docker Compose v1.22.0
----------------------------------------------------
-
-```
-bash docker-install/install-docker-compose-on-ubuntu18.sh
+bash docker-install/install-docker-engine-on-ubuntu22.sh
 ```
 
 
@@ -32,23 +24,25 @@ Install LEMP Stack (Linux-Nginx-MariaDB-Php7)
 ---------------------------------------------------
 
 ```
-sudo docker-compose -f docker-phpframework/php7-yii3/docker-compose.yml up -d
+sudo docker compose -f docker-php/php7-yii3/docker-compose.yml up -d
 ```
 
 
-Install Yii Framework 3
+Install Yii Framework
 ---------------------------------------------------
 
-```
-docker exec -it docker-php7fpm sh 
+The PHP image includes Composer. PHP 7.2 runs Yii 2 (Yii 3 needs PHP 8). Put your app in `www/`, then:
 
-cd yiiapp && composer install
+```
+docker exec -it docker-php7fpm sh
+
+cd <your app> && composer install
 ```
 
 ```
 http://[IP ADDRESS] << Demo. Nginx v1.15.4-alpine
 
-http://[IP ADDRESS]/info.php << Demo. PHP v7.2.10 (Info) 
+http://[IP ADDRESS]/info.php << Demo. PHP v7.2.34 (Info) 
 
 http://[IP ADDRESS]:8080 << Demo. PhpMyAdmin v4.8.3
 ```

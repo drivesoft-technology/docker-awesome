@@ -11,7 +11,7 @@ sudo apt-get install git -y
 sudo git clone https://github.com/drivesoft-technology/docker-awesome.git
 cd docker-awesome
 
-# Docker Engine CE + docker compose plugin (also: ubuntu18 / ubuntu20 / ubuntu24 / ubuntu26)
+# Docker Engine CE + docker compose plugin (also: ubuntu20 / ubuntu24 / ubuntu26)
 bash docker-install/install-docker-engine-on-ubuntu22.sh
 
 # Run any stack
@@ -32,7 +32,8 @@ Stop it with `sudo docker compose -f <folder>/docker-compose.yml down`.
 | [`docker-compose/`](docker-compose) | Single-service examples: Nginx, PHP, Node, MySQL, MariaDB, MongoDB, Redis |
 | [`docker-install/`](docker-install) | Install scripts for Ubuntu: Docker, Nginx, Node.js, PHP + Composer, ctop |
 | [`docker-files/`](docker-files) | Prebuilt PHP extensions (Phalcon 5.3.1, MongoDB 1.17.0, PSR 1.2.0) for PHP 7.4 – 8.2 |
-| [`docker-php/`](docker-php), [`ubuntu-install/`](ubuntu-install) | Legacy, see [below](#legacy) |
+| [`docker-php/`](docker-php) | PHP 7.2 framework stacks: Laravel 5.7, Phalcon 3, Yii |
+| [`ubuntu-install/`](ubuntu-install) | Legacy, see [below](#legacy) |
 
 
 ## docker-build
@@ -105,12 +106,26 @@ These demos use older images (PHP 7.2.10, Nginx 1.15).
 | `redis-example` | Redis 4.0.11-alpine | `:6379` |
 
 
+## docker-php
+
+PHP 7.2.34 (FPM, Composer) + Nginx 1.15.4 + MariaDB 10.3.10 + PhpMyAdmin 4.8.3. The first `up` builds the PHP image.
+All three use the same container names and ports (`:80`, `:443`, `:3306`, `:8080`, `:9000`), so run one at a time.
+
+| Folder | Framework | Setup |
+|---|---|---|
+| `php7-laravel5` | Laravel 5.7 (`www/laravelapp`) | `docker exec docker-php7fpm sh -c "cd laravelapp && composer install && php artisan key:generate"` |
+| `php7-phalcon3` | Phalcon 3.4.5 extension | Put your app in `www/` |
+| `php7-yii3` | none (PHP 7.2 runs Yii 2) | Put your app in `www/` |
+
+See each folder's README for details.
+
+
 ## docker-install
 
 | Script | Ubuntu |
 |---|---|
-| `install-docker-engine-on-ubuntuXX.sh` | 18, 20, 22, 24, 26 (also `…-on-gcp-with-debian9.sh`) |
-| `install-docker-compose-on-ubuntuXX.sh` (standalone v1) | 18, 20, 22 (also `…-on-gce.sh`) |
+| `install-docker-engine-on-ubuntuXX.sh` | 20, 22, 24, 26 (also `…-on-gcp-with-debian9.sh`) |
+| `install-docker-compose-on-ubuntuXX.sh` (standalone v1) | 20, 22 (also `…-on-gce.sh`) |
 | `install-nginx-on-ubuntuXX.sh` | 22, 24, 26 |
 | `install-nodejs-NN-on-ubuntuXX.sh` | Node 16, 18, 20, 22, 24 |
 | `install-phpNN-fpm-and-composer-on-ubuntuXX.sh` | PHP 7.4, 8.0 – 8.5 |
@@ -121,7 +136,7 @@ Run with `bash docker-install/<script>.sh`. Pick the file that matches your Ubun
 
 ## Legacy
 
-- `docker-php/` (Laravel 5, Phalcon 3, Yii) and `docker-compose/phalcon-php7-fpm` use `codestep/*` images that are no longer on Docker Hub, so they do not start.
+- `docker-compose/phalcon-php7-fpm` uses `codestep/php7fpm`, which is no longer on Docker Hub, so it does not start.
 - `ubuntu-install/` installs Node 6 / 8 / 9 on Ubuntu 18.04.
 
 

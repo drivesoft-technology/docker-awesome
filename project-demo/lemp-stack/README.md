@@ -12,19 +12,11 @@ cd /build/docker-awesome
 ```
 
 
-Install Docker Engine CE v18.06.1 (Free Version)
+Install Docker Engine CE + Docker Compose plugin (Free Version)
 ---------------------------------------------------
 
 ```
-bash docker-install/install-docker-engine-on-ubuntu18.sh
-```
-
-
-Install Docker Compose v1.22.0
----------------------------------------------------
-
-```
-bash docker-install/install-docker-compose-on-ubuntu18.sh
+bash docker-install/install-docker-engine-on-ubuntu22.sh
 ```
 
 
@@ -32,7 +24,7 @@ Install LEMP Stack (Linux-Nginx-MariaDB-Php7)
 ---------------------------------------------------
 
 ```
-sudo docker-compose -f project-demo/lemp-stack/docker-compose.yml up -d
+sudo docker compose -f project-demo/lemp-stack/docker-compose.yml up -d
 ```
 
 ```
