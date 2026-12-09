@@ -44,7 +44,7 @@ services:
       - "php82fpm_wordpress_network"
 
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin:5.2.3
+    image: phpmyadmin:5.2.3
     container_name: php82fpm-pma
     restart: always
     environment:

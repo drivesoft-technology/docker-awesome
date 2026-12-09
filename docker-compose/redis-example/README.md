@@ -20,7 +20,7 @@ bash docker-install/install-docker-engine-on-ubuntu22.sh
 ```
 
 
-Install Redis Database v8.6.8-alpine
+Install Redis Database v8.6.10-alpine
 ---------------------------------------------------
 
 ```

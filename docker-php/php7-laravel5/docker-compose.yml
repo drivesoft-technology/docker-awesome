@@ -61,7 +61,7 @@ services:
       - database_network
 
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin:5.2.3
+    image: phpmyadmin:5.2.3
     container_name: docker-phpmyadmin
     restart: always
     environment:

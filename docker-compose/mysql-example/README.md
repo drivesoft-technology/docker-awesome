@@ -20,7 +20,7 @@ bash docker-install/install-docker-engine-on-ubuntu22.sh
 ```
 
 
-Install MySQL v8.4.13 + PhpMyAdmin v5.2.3
+Install MySQL v8.4.13.1 + PhpMyAdmin v5.2.3
 ---------------------------------------------------
 
 ```

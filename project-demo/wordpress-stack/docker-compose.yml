@@ -46,7 +46,7 @@ services:
   pma:
     depends_on:
       - maria
-    image: phpmyadmin/phpmyadmin:5.2.3
+    image: phpmyadmin:5.2.3
     container_name: wordpress-pma
     restart: always
     environment:

@@ -3,7 +3,7 @@ version: '3'
 services:
 
   mysql:
-    image: mysql:8.4.13
+    image: mysql:8.4.13.1
     container_name: docker-mysql
     restart: always
     environment:
@@ -21,7 +21,7 @@ services:
       - database_network
 
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin:5.2.3
+    image: phpmyadmin:5.2.3
     container_name: docker-phpmyadmin
     restart: always
     environment:

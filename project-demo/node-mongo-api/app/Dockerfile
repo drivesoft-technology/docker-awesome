@@ -1,4 +1,4 @@
-FROM node:24.22.3
+FROM node:24.23.0
 LABEL Eakkabin Jaikeawma <eakkabin@drivesoft.co.th>
 
 # Create app directory

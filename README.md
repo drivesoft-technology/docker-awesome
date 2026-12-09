@@ -65,7 +65,7 @@ http://127.0.0.1:18000   << PhpMyAdmin v5.2.3
 127.0.0.1:13306          << MariaDB v12.3.4
 ```
 
-**Node REST API** (`node-with-restapi`): Node 24.22.3 + Express. Install dependencies first:
+**Node REST API** (`node-with-restapi`): Node 24.23.0 + Express. Install dependencies first:
 
 ```
 cd docker-build/node-with-restapi/app && npm install && cd -
@@ -88,7 +88,7 @@ PHP-FPM runs PHP 8.5.13 and WordPress 7.2 runs on PHP 8.5; Nginx, MariaDB, Mongo
 | `multi-domain` | Nginx balancer → 4 Nginx sites, PHP-FPM, MariaDB 12.3.4, MongoDB 8.3.18, PhpMyAdmin 5.2.3 | `:80` balancer, `:8000` – `:8003` sites, `127.0.0.1:8080` PhpMyAdmin |
 | `load-balancing-layer-4` | HAProxy 3.4.9 → 2 Nginx, PHP-FPM | `:80`, `:8000` HAProxy stats, `:8001` / `:8002` servers |
 | `wordpress-stack` | Nginx, WordPress 7.2 (PHP 8.5), MariaDB 12.3.4, MongoDB 8.3.18, PhpMyAdmin 5.2.3 | `:8100`, `127.0.0.1:8080` PhpMyAdmin |
-| `node-mongo-api` | Node 24.22.3, MongoDB 8.3.18 | `:8000` |
+| `node-mongo-api` | Node 24.23.0, MongoDB 8.3.18 | `:8000` |
 
 `wordpress-stack` copies WordPress into `www/` on first start.
 
@@ -101,11 +101,11 @@ PHP-FPM runs PHP 8.5.13 and WordPress 7.2 runs on PHP 8.5; Nginx, MariaDB, Mongo
 | `nginx-php7-fpm` | Nginx 1.31.10-alpine3.24 + PHP 7.2.10 (FPM) | `:80` |
 | `phalcon-php7-fpm` | Nginx 1.31.10-alpine3.24 + PHP 7.2.34 (FPM) + Phalcon 3.4.5, built on first `up` | `:80` |
 | `php7-example` | PHP 7.2.10 (FPM) | `127.0.0.1:9000` |
-| `node-example` | Node 24.22.3-alpine + Express | `:8000` |
-| `mysql-example` | MySQL 8.4.13 + PhpMyAdmin 5.2.3 | `127.0.0.1:3306`, `127.0.0.1:8080` |
+| `node-example` | Node 24.23.0-alpine + Express | `:8000` |
+| `mysql-example` | MySQL 8.4.13.1 + PhpMyAdmin 5.2.3 | `127.0.0.1:3306`, `127.0.0.1:8080` |
 | `mariadb-example` | MariaDB 12.3.4 + PhpMyAdmin 5.2.3 | `127.0.0.1:3306`, `127.0.0.1:8080` |
 | `mongo-example` | MongoDB 8.3.18 | `127.0.0.1:27017` |
-| `redis-example` | Redis 8.6.8-alpine | `127.0.0.1:6379` |
+| `redis-example` | Redis 8.6.10-alpine | `127.0.0.1:6379` |
 
 
 ## docker-php

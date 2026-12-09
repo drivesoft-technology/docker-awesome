@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Node.js 24.23.0
+# Node.js 24.24.0
 sudo apt-get update -y
 sudo apt-get install -y ca-certificates curl gnupg
 
@@ -26,5 +26,5 @@ sudo apt autoremove -y
 
 sudo npm install -g npm
 
-node -v # v24.23.0
+node -v # v24.24.0
 npm -v # 12.2.3

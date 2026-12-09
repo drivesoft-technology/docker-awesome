@@ -2,13 +2,13 @@
 - Docker Compose: 5.8.1
 - Nginx: 1.31.10
 - PHP: 8.5.13-fpm
-- Node: 24.22.3
+- Node: 24.23.0
 - Rust: 1.99.1
 - Go: 1.27.4
 
-- MySQL: 8.4.13
+- MySQL: 8.4.13.1
 - MariaDB: 12.3.4
 - PhpMyAdmin: 5.2.3
 - MongoDB: 8.3.18
-- Redis: 8.6.8
-- Elasticsearch: 9.5.5
+- Redis: 8.6.10
+- Elasticsearch: 9.5.7

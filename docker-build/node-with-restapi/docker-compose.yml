@@ -3,7 +3,7 @@ version: "3"
 services:
 
   node:
-    image: node:24.22.3
+    image: node:24.23.0
     user: node
     container_name: node-api
     working_dir: /usr/src/app
