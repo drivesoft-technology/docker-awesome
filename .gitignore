@@ -1,6 +1,9 @@
 node_modules/
 dist/
 
+# Local secrets (copy .env.example)
+.env
+
 # Ai
 .claude
 

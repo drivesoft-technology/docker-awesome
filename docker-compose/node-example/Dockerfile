@@ -7,6 +7,9 @@ WORKDIR /usr/src/app
 COPY ./app /usr/src/app/
 RUN npm install --production
 
+# run as the unprivileged user that ships with the node image
+USER node
+
 EXPOSE 8000
 
 CMD [ "npm", "start" ]

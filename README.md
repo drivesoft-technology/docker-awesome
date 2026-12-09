@@ -37,7 +37,7 @@ Stop it with `sudo docker compose -f <folder>/docker-compose.yml down`.
 
 ## docker-build
 
-Nginx serves `nginx/www` on `http://[IP ADDRESS]:81` (a `phpinfo()` page); PHP-FPM is also published on `127.0.0.1:91` (this machine only).
+Nginx serves `nginx/www` on `http://[IP ADDRESS]:81` (a page with the PHP version and extensions); PHP-FPM is also published on `127.0.0.1:91` (this machine only).
 The first `up` builds the PHP image from the folder's Dockerfile, which takes a few minutes.
 
 | Folder | PHP | Extras |
@@ -56,7 +56,8 @@ The first `up` builds the PHP image from the folder's Dockerfile, which takes a 
 | `mongodb-with-php83` | 8.3.37 | Composer, MongoDB driver |
 | `laravel11-with-php83` | 8.3.37 | Composer, MongoDB driver (base for a Laravel 11 app, Laravel not included) |
 
-**WordPress** (`php82fpm-with-wordpress`, `php83fpm-with-wordpres`): PHP 8.2 / 8.3 + MariaDB 12.3.4. `www/` holds a `phpinfo()` page: put WordPress there.
+**WordPress** (`php82fpm-with-wordpress`, `php83fpm-with-wordpres`): PHP 8.2 / 8.3 + MariaDB 12.3.4. `www/` holds a PHP info page: put WordPress there.
+Set the database passwords first: `cp .env.example .env` in the stack folder, then edit `.env`.
 
 ```
 http://[IP ADDRESS]        << Nginx + PHP-FPM
@@ -78,14 +79,15 @@ http://[IP ADDRESS]:81  << REST API
 
 ## project-demo
 
-PHP stays on 7.2.10 (WordPress on PHP 7.3); Nginx, MariaDB, MongoDB and PhpMyAdmin use the current images.
+PHP-FPM runs PHP 8.5.13 and WordPress 7.2 runs on PHP 8.5; Nginx, MariaDB, MongoDB and PhpMyAdmin use the current images.
+`wordpress-stack` reads its database passwords from `.env`: run `cp .env.example .env` in its folder and edit it first.
 
 | Folder | Services | URLs |
 |---|---|---|
 | `lemp-stack` | Nginx, PHP-FPM, MariaDB 12.3.4, PhpMyAdmin 5.2.3 | `:80`, `:80/info.php`, `127.0.0.1:8080` PhpMyAdmin |
 | `multi-domain` | Nginx balancer → 4 Nginx sites, PHP-FPM, MariaDB 12.3.4, MongoDB 8.3.18, PhpMyAdmin 5.2.3 | `:80` balancer, `:8000` – `:8003` sites, `127.0.0.1:8080` PhpMyAdmin |
-| `load-balancing-layer-4` | HAProxy 1.8.14 → 2 Nginx, PHP-FPM | `:80`, `:8000` HAProxy stats, `:8001` / `:8002` servers |
-| `wordpress-stack` | Nginx, WordPress (PHP 7.3), MariaDB 12.3.4, MongoDB 8.3.18, PhpMyAdmin 5.2.3 | `:8100`, `127.0.0.1:8080` PhpMyAdmin |
+| `load-balancing-layer-4` | HAProxy 3.4.9 → 2 Nginx, PHP-FPM | `:80`, `:8000` HAProxy stats, `:8001` / `:8002` servers |
+| `wordpress-stack` | Nginx, WordPress 7.2 (PHP 8.5), MariaDB 12.3.4, MongoDB 8.3.18, PhpMyAdmin 5.2.3 | `:8100`, `127.0.0.1:8080` PhpMyAdmin |
 | `node-mongo-api` | Node 24.22.3, MongoDB 8.3.18 | `:8000` |
 
 `wordpress-stack` copies WordPress into `www/` on first start.
@@ -145,4 +147,6 @@ Run with `bash docker-install/<script>.sh`. Pick the file that matches your Ubun
 
 Database, PHP-FPM and PhpMyAdmin ports listen on `127.0.0.1` only, so other machines cannot reach them.
 From another machine, use an SSH tunnel, e.g. `ssh -L 8080:127.0.0.1:8080 user@server`, then open `http://127.0.0.1:8080`.
-Demo stacks still ship with hardcoded passwords (`MYSQL_ROOT_PASSWORD`): change them before running on a public server.
+The WordPress stacks read passwords from `.env` (not committed); the other demo stacks still use simple hardcoded passwords such as `123456`: change them before running on a public server.
+node-mongo-api checks passwords (stored as scrypt hashes) and signs tokens with `JWT_SECRET`: see `project-demo/node-mongo-api/deploy/note.txt`.
+The PHP 7.x stacks (`docker-php/`, `nginx-php7-fpm`, `php7-example`, `phalcon-php7-fpm`, and PHP 7.4/8.0 in `docker-build/`) run end-of-life PHP with no security fixes: use them for local testing only.

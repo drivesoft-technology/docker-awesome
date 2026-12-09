@@ -30,7 +30,7 @@ sudo docker compose -f project-demo/load-balancing-layer-4/docker-compose.yml up
 ```
 http://[IP ADDRESS] << Demo. Nginx v1.31.10-alpine3.24
 
-http://[IP ADDRESS]:8000 << Demo. HAProxy Status v1.8.2-alpine
+http://[IP ADDRESS]:8000 << Demo. HAProxy Status v3.4.9-alpine
 
-http://[IP ADDRESS]/info.php << Demo. PHP v7.2.10 (FPM) 
+http://[IP ADDRESS]/info.php << Demo. PHP v8.5.13 (FPM) 
 ```

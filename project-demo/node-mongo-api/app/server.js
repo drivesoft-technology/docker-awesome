@@ -61,7 +61,7 @@ app.use (function (req, res, next) {
 app.use (function (req, res, next) {
     var online_token = req.body.online_token || req.query.online_token || req.headers ['x-access-token'];
     if (online_token && typeof online_token !== 'undefined') {
-        jwt.verify (online_token, service.secret, function (err, decoded) {      
+        jwt.verify (online_token, service.secret, { algorithms: ['HS256'] }, function (err, decoded) {
             if (err) {
                 // console.log ({ status: 403, message: 'Access Denied' });
                 return res.json ({ status: 403, message: 'Access Denied!' });

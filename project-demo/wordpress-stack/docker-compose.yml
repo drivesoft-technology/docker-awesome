@@ -11,7 +11,11 @@ services:
     container_name: wordpress-maria
     restart: always
     environment:
-      - MYSQL_ROOT_PASSWORD=F8hflg9Hx@min61++
+      - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD:?copy .env.example to .env and set it}
+      # created on first start (empty ./database/sql); WordPress logs in as this user, not root
+      - MYSQL_DATABASE=wordpress
+      - MYSQL_USER=wordpress
+      - MYSQL_PASSWORD=${DB_PASSWORD:?copy .env.example to .env and set it}
       - VIRTUAL_PORT=3306
       - TERM=xterm
     volumes:
@@ -63,15 +67,16 @@ services:
   wordress:
     depends_on:
       - maria
-    image: wordpress:php7.3-fpm-alpine
+    image: wordpress:7.2.0-php8.5-fpm-alpine
     container_name: wordpress-php7fpm1
     working_dir: /usr/share/nginx/html
     restart: always
     environment:
       - VIRTUAL_PORT=9001
       - WORDPRESS_DB_HOST=maria:3306
-      - WORDPRESS_DB_USER=root
-      - WORDPRESS_DB_PASSWORD=F8hflg9Hx@min61++
+      - WORDPRESS_DB_NAME=wordpress
+      - WORDPRESS_DB_USER=wordpress
+      - WORDPRESS_DB_PASSWORD=${DB_PASSWORD:?copy .env.example to .env and set it}
       - TERM=xterm
     volumes:
       - ./www:/usr/share/nginx/html

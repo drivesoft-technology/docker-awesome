@@ -3,7 +3,7 @@ version: '3'
 services:
 
   php7fpm:
-    image: php:7.2.10-fpm
+    image: php:8.5.13-fpm
     container_name: docker-php7fpm
     working_dir: /usr/share/nginx/html
     restart: always

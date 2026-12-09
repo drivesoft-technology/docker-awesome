@@ -31,6 +31,9 @@ sudo docker compose -f docker-php/php7-laravel5/docker-compose.yml up -d
 Install Laravel Framework 5
 ---------------------------------------------------
 
+Laravel 5.7 and PHP 7.2 are end-of-life and get no security fixes: use this for local testing only.
+For a new project use `docker-build/laravel11-with-php83`. `APP_DEBUG` is `false` in `.env`; set it to `true` only on your own machine.
+
 ```
 chmod -R 0777 docker-php/php7-laravel5/www/laravelapp/storage
 

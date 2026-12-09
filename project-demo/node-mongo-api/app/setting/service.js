@@ -18,7 +18,8 @@ module.exports = {
     
     /* url */
     'apiUrl'     : 'http://0.0.0.0:8000',
-    'secret'     : 'node-mongo-api',
+    // set JWT_SECRET to keep tokens valid across restarts; never commit the value
+    'secret'     : process.env.JWT_SECRET || require('crypto').randomBytes(32).toString('hex'),
     'expires'    : (1440 * 1) // expires in 24 hours (1440:24 hours)
     
 };

@@ -6,16 +6,8 @@
     "start": "nodemon app.js"
   },
   "dependencies": {
-    "async": "^2.6.4",
-    "body-parser": "^2.4.0",
-    "cookie-parser": "^1.4.7",
     "express": "^5.2.1",
-    "fs": "^0.0.2",
-    "jsonwebtoken": "^8.5.1",
-    "mongoose": "^9.13.3",
-    "morgan": "^1.12.1",
-    "nodemon": "^3.1.9",
-    "promise": "^8.3.0"
+    "nodemon": "^3.1.9"
   },
   "engineStrict": true,
   "engines": {

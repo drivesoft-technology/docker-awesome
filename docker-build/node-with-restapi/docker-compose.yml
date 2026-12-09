@@ -4,6 +4,7 @@ services:
 
   node:
     image: node:24.22.3
+    user: node
     container_name: node-api
     working_dir: /usr/src/app
     restart: always

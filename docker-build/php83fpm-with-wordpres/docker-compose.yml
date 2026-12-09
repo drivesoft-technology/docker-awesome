@@ -32,10 +32,10 @@ services:
     container_name: php83fpm-db01
     restart: always
     environment:
-      - MYSQL_ROOT_PASSWORD=p@ssw0rd@min68++
+      - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD:?copy .env.example to .env and set it}
       - MYSQL_DATABASE=wp_db
       - MYSQL_USER=root_wp
-      - MYSQL_PASSWORD=p@ssw0rd@min68++
+      - MYSQL_PASSWORD=${DB_PASSWORD:?copy .env.example to .env and set it}
     ports:
       - "127.0.0.1:13306:3306"
     volumes:
@@ -49,7 +49,7 @@ services:
     restart: always
     environment:
       - PMA_HOST=db01
-      - MYSQL_ROOT_PASSWORD=p@ssw0rd@min68++
+      - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD:?copy .env.example to .env and set it}
     ports:
       - "127.0.0.1:18000:80"
     depends_on:

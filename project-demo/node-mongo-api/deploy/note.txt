@@ -15,7 +15,13 @@ db.auth("admin", "123456")
 
 db.createCollection("col_auth", { capped : true, size : 6142800, max : 10000 })
 db.createCollection("col_user", { capped : true, size : 6142800, max : 10000 })
-db.col_user.insertMany([{ username : "admin", password : "admin", email : "example@email.com", firstname : "admin", lastname : "developer", status : "A" }])
+# Passwords are stored as scrypt hashes. Make one first (in another terminal):
+#   docker exec docker-node node -e "console.log(require('./setting/password').hash('admin'))"
+db.col_user.insertMany([{ username : "admin", password : "<paste the scrypt$... hash here>", email : "example@email.com", firstname : "admin", lastname : "developer", status : "A" }])
+
+# Get a token (POST email + password), then send it as the x-access-token header
+#   curl -X POST -H 'Content-Type: application/json' -d '{"email":"example@email.com","password":"admin"}' http://127.0.0.1:8000/v1.0/auth/token
+# Set JWT_SECRET in the node service to keep tokens valid across restarts.
 
 show collections
 

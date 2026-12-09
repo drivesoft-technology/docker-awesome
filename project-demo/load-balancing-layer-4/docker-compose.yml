@@ -3,7 +3,7 @@ version: '3'
 services:
 
   lb1:
-    image: haproxy:1.8.14-alpine
+    image: haproxy:3.4.9-alpine
     container_name: docker-haproxy
     restart: always
     environment:
@@ -22,7 +22,7 @@ services:
       - frontend_network
 
   php7fpm:
-    image: php:7.2.10-fpm
+    image: php:8.5.13-fpm
     container_name: docker-php7fpm
     working_dir: /usr/share/nginx/html
     restart: always

@@ -18,7 +18,7 @@ var User = require('./../../schema/user');
 
 // GET: http://localhost:8000/v1.0/users
 router.get ('', function (req, res) {
-    User.find().exec().then(function(responseUsers) {
+    User.find().select('-password').exec().then(function(responseUsers) {
         if (responseUsers) {
             res.json ({ status: 200, success: true, message: 'OK', items: responseUsers }); 
         } else {

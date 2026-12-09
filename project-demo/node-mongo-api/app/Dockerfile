@@ -12,6 +12,9 @@ COPY package*.json ./
 # Dev image: nodemon and express are devDependencies
 RUN npm install
 
+# run as the unprivileged user that ships with the node image
+USER node
+
 # Bundle app source
 COPY . .
 

@@ -3,15 +3,20 @@ LABEL maintainer="Eakkabin Jaikeawma <eakakbin.max@outlook.com>"
 
 ENV TZ=Asia/Bangkok
 
+# PHP 8.1 is end-of-life, so php:8.1 base images are no longer rebuilt:
+# apt-get upgrade pulls in the Debian security fixes (openssl, glibc, perl, ...)
 RUN set -xe && \
-    apt-get update && apt-get install -y build-essential curl git gzip libzip-dev zip libonig-dev --no-install-recommends && \
+    apt-get update && apt-get upgrade -y && apt-get install -y build-essential curl git gzip libzip-dev zip libonig-dev --no-install-recommends && \
     docker-php-ext-install -j$(nproc) iconv pdo mysqli pdo_mysql mbstring sockets zip && \
     pecl install redis && \
     docker-php-ext-enable redis && \
     docker-php-ext-configure zip && \
     ## Download PHP Composer ##
-    curl -sS https://getcomposer.org/installer | php && chmod +x composer.phar && \
-    mv composer.phar /usr/local/bin/composer && \
+    EXPECTED="$(curl -fsSL https://composer.github.io/installer.sig)" && \
+    curl -fsSL https://getcomposer.org/installer -o composer-setup.php && \
+    echo "$EXPECTED  composer-setup.php" | sha384sum -c - && \
+    php composer-setup.php --quiet --install-dir=/usr/local/bin --filename=composer && \
+    rm composer-setup.php && \
     ## Download Mongo DB ##
     git clone --depth 1 --branch 2.5.10 https://github.com/mongodb/mongo-php-driver.git && cd mongo-php-driver && \
     git submodule update --init && phpize && ./configure && make all && make install && \

@@ -20,7 +20,7 @@ bash docker-install/install-docker-engine-on-ubuntu22.sh
 ```
 
 
-Install Multi Domain (Linux-Nginx-MariaDB-Php7)
+Install Multi Domain (Linux-Nginx-MariaDB-PHP)
 ---------------------------------------------------
 
 ```
@@ -30,7 +30,7 @@ sudo docker compose -f project-demo/multi-domain/docker-compose.yml up -d
 ```
 http://[IP ADDRESS] << Demo. Nginx v1.31.10-alpine3.24
 
-http://[IP ADDRESS]/info.php << Demo. PHP v7.2.10 (FPM) 
+http://[IP ADDRESS]/info.php << Demo. PHP v8.5.13 (FPM) 
 
 http://127.0.0.1:8080 << Demo. PhpMyAdmin v5.2.3 (this machine only)
 ```

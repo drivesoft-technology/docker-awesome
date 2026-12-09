@@ -7,8 +7,11 @@ RUN set -xe && \
     apt-get update && apt-get install -y build-essential curl git gzip --no-install-recommends && \
     docker-php-ext-install -j$(nproc) iconv pdo mysqli pdo_mysql sockets && \
     # Download PHP Composer
-    curl -sS https://getcomposer.org/installer | php && chmod +x composer.phar && \
-    mv composer.phar /usr/local/bin/composer && \
+    EXPECTED="$(curl -fsSL https://composer.github.io/installer.sig)" && \
+    curl -fsSL https://getcomposer.org/installer -o composer-setup.php && \
+    echo "$EXPECTED  composer-setup.php" | sha384sum -c - && \
+    php composer-setup.php --quiet --install-dir=/usr/local/bin --filename=composer && \
+    rm composer-setup.php && \
     # Download Mongo DB
     git clone --depth 1 --branch 1.20.1 https://github.com/mongodb/mongo-php-driver.git && cd mongo-php-driver && \
     git submodule update --init && phpize && ./configure && make all && make install && \
